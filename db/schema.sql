@@ -64,3 +64,11 @@ create table if not exists post_snapshots (
   shares   bigint,
   primary key (post_id, day)
 );
+
+-- Bloqueia acesso pela API pública do Supabase (chave anon). O app conecta
+-- direto como dono das tabelas, que não é afetado por RLS.
+alter table profiles          enable row level security;
+alter table accounts          enable row level security;
+alter table account_snapshots enable row level security;
+alter table posts             enable row level security;
+alter table post_snapshots    enable row level security;
