@@ -2,13 +2,21 @@ import Link from "next/link";
 import { logout, syncNow } from "@/app/actions";
 import { SubmitButton } from "./buttons";
 
-export function Header({ title, back = false }: { title: string; back?: boolean }) {
+/** `back`: true volta para a lista de perfis; ou passe { href, label } para outro destino. */
+export function Header({
+  title,
+  back = false,
+}: {
+  title: string;
+  back?: boolean | { href: string; label: string };
+}) {
+  const link = back === true ? { href: "/", label: "Todos os perfis" } : back || null;
   return (
     <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
       <div className="min-w-0">
-        {back && (
-          <Link href="/" className="text-sm text-zinc-500 hover:underline">
-            ← Todos os perfis
+        {link && (
+          <Link href={link.href} className="text-sm text-zinc-500 hover:underline">
+            ← {link.label}
           </Link>
         )}
         <h1 className="truncate text-2xl font-semibold">{title}</h1>

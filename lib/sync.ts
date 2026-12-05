@@ -88,7 +88,7 @@ async function validAccessToken(account: AccountRow): Promise<string> {
   const fresh =
     account.access_token &&
     account.token_expires_at &&
-    account.token_expires_at.getTime() - Date.now() > 5 * 60_000;
+    account.token_expires_at.getTime() - Date.now() > (adapter.refreshBeforeMs ?? 5 * 60_000);
   if (fresh) return decrypt(account.access_token!);
 
   if (!account.refresh_token) throw new ReauthError("Conta sem refresh token. Conecte de novo.");

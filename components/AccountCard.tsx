@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
 import { disconnectAccount } from "@/app/actions";
 import { fmt, fmtDateTime, fmtDelta } from "@/lib/format";
 import { platformLabel } from "@/lib/platforms";
@@ -15,7 +16,16 @@ function Stat({ label, value, delta }: { label: string; value: string; delta?: s
   );
 }
 
-export function AccountCard({ account, manage = false }: { account: AccountView; manage?: boolean }) {
+export function AccountCard({
+  account,
+  manage = false,
+  link = true,
+}: {
+  account: AccountView;
+  manage?: boolean;
+  /** Título leva à página de gráficos da conta. */
+  link?: boolean;
+}) {
   return (
     <div className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
       <div className="flex items-center gap-3">
@@ -26,7 +36,13 @@ export function AccountCard({ account, manage = false }: { account: AccountView;
           <div className="text-xs font-medium uppercase tracking-wide text-emerald-600">
             {platformLabel(account.platform)}
           </div>
-          <div className="truncate font-medium">{account.title}</div>
+          {link ? (
+            <Link href={`/conta/${account.id}`} className="block truncate font-medium hover:underline">
+              {account.title} <span className="text-zinc-400">→</span>
+            </Link>
+          ) : (
+            <div className="truncate font-medium">{account.title}</div>
+          )}
         </div>
       </div>
 

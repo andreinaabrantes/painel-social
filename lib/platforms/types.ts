@@ -40,6 +40,11 @@ export class ReauthError extends Error {}
 export interface PlatformAdapter {
   id: PlatformId;
   label: string;
+  /**
+   * Antecedência para renovar o token antes de expirar (padrão: 5 minutos).
+   * Tokens longos, como os de 60 dias do Instagram, renovam bem antes do fim.
+   */
+  refreshBeforeMs?: number;
   /** true quando as variáveis de ambiente da plataforma estão preenchidas. */
   configured(): boolean;
   authUrl(state: string, redirectUri: string): string;

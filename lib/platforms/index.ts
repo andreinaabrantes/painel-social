@@ -1,8 +1,9 @@
 import type { PlatformAdapter, PlatformId } from "./types";
+import { instagram } from "./instagram";
 import { youtube } from "./youtube";
 
-/** Plataformas já implementadas. Instagram e TikTok entram aqui depois. */
-const adapters: Partial<Record<PlatformId, PlatformAdapter>> = { youtube };
+/** Plataformas já implementadas. TikTok entra aqui depois. */
+const adapters: Partial<Record<PlatformId, PlatformAdapter>> = { youtube, instagram };
 
 export const PLATFORMS: { id: PlatformId; label: string }[] = [
   { id: "youtube", label: "YouTube" },
