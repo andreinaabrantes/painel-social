@@ -146,7 +146,10 @@ export const youtube: PlatformAdapter = {
         if (ids.length === 0 && /not ?found/i.test(String(err.message))) return {} as PlaylistItemsResponse;
         throw err;
       });
-      for (const item of page.items ?? []) ids.push(item.contentDetails.videoId);
+      // A playlist de envios às vezes repete um vídeo entre páginas.
+      for (const item of page.items ?? []) {
+        if (!ids.includes(item.contentDetails.videoId)) ids.push(item.contentDetails.videoId);
+      }
       pageToken = page.nextPageToken;
     } while (pageToken && ids.length < MAX_POSTS);
 

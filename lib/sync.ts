@@ -14,7 +14,10 @@ type AccountRow = {
 export type SyncResult = { accountId: number; ok: boolean; posts?: number; error?: string };
 
 /** Grava os números atuais da conta e dos posts, e o snapshot do dia. */
-export async function saveAccountData(accountId: number, info: AccountInfo, posts: PostInfo[]) {
+export async function saveAccountData(accountId: number, info: AccountInfo, allPosts: PostInfo[]) {
+  // A plataforma pode devolver o mesmo post duas vezes (ex.: paginação da playlist de
+  // envios do YouTube). Repetidos no mesmo insert quebram o "on conflict do update".
+  const posts = [...new Map(allPosts.map((p) => [p.externalId, p])).values()];
   const sql = db();
   await sql.begin(async (tx) => {
     const [{ day }] = await tx<{ day: string }[]>`
